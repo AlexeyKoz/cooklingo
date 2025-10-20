@@ -1,0 +1,34 @@
+languages:
+  source: en
+  targets:
+    - ru
+    - he
+
+database:
+  path: cooklingo.db
+  auto_create: true
+
+cache:
+  enabled: true
+  ttl_hours: 4
+  cleanup_schedule: "daily"
+
+index:
+  load_on_startup: true
+  refresh_every_batches: 10
+
+agent:
+  default_batch_size: 50
+  retry_attempts: 3
+  concurrent_limit: 5
+
+quality:
+  confidence_tiers:
+    ai_generated: "40-60"
+    search_validated: "60-85"
+    human_verified: "85-100"
+
+export:
+  format: json
+  directory: ./exports/
+  include_metadata: true
